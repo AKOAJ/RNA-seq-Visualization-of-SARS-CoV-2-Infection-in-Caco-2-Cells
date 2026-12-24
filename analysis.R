@@ -57,7 +57,6 @@ for (i in 1:length(unique(res$condition))) {
   res$TotalNumDEGs[res$condition == unique(res$condition)[i]] <- length(res$Gene[res$condition == unique(res$condition)[i]])
 }
 
-
 # How many gene of a certain timepoint are up and down regulated
 res$NumDEGs <- NA
 for (i in 1:length(unique(res$condition))) {
