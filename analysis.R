@@ -1,10 +1,9 @@
-# laod the required packages 
+# Load the required packages 
 library(DESeq2)
 library(pheatmap)
 library(ggplot2)
 library(dplyr)
 library(RColorBrewer)
-
 
 # Read and prepare count data 
 rawCounts=read.table("sarsCov2_rawCounts_smybols.txt", header = T)
@@ -31,12 +30,12 @@ dev.off()
 # perform DESeq2 for normalization and identification of differentially expressed gene
 dds <- ddsMat
 ddsDEG <- DESeq(dds)
-select <- order(rowMeans(counts(ddsDEG,normalized=TRUE)), decreasing=TRUE)[1:50] # Select 50 hihgly differential genes over all samples
+select <- order(rowMeans(counts(ddsDEG,normalized=TRUE)), decreasing=TRUE)[1:50] # Select 50 highly differential genes over all samples
 df <- as.data.frame(colData(ddsDEG)[,c("virus","timepoint")])
 annColors = list(timepoint = c('0h'="#B3E5FC",'3h'="#66C2A5", '6h'="#FC8D62", '12h'="#8DA0CB",
                                '24h'="#E78AC3"),
                  virus = c(mock= "#ded4d4", infected="#b9b0b0")) # Explicit colours make annotations consistent across plots.
-png(filename = "Top 50 highest Varaint genes (heatmap).png") # Create and save Heatmap plot
+png(filename = "Top 50 highest Variant genes (heatmap).png") # Create and save Heatmap plot
 pheatmap(assay(rld)[select,], cluster_rows=T,
          show_rownames=FALSE, cluster_cols=T, annotation_col=df,
          annotation_colors = annColors)
@@ -49,7 +48,7 @@ res$direction <- NA
 res$direction[res$log2FoldChange < 0] <- "down"
 res$direction[res$log2FoldChange > 0] <- "up"
 
-# Specify order with factor funtion
+# Specify order with factor function
 res <- mutate(res, condition = factor(condition, levels = c("timepoint_3h_vs_0h", "timepoint_6h_vs_0h", "timepoint_12h_vs_0h", "timepoint_24h_vs_0h")))
 
 # Total number of differentially expressed genes per timepoint
@@ -70,11 +69,9 @@ for (i in 1:length(unique(res$condition))) {
 
 # Create Barplot
 bar= (res$log2FoldChange)
-mean=mean(bar)
-sd=sd(bar)
 png(filename = "Barplot.png")
 ggplot(res, aes(x=condition, fill=condition)) +
-  geom_bar( ) + scale_fill_brewer(palette = "Set2") + theme(legend.position="none"))
+  geom_bar( ) + scale_fill_brewer(palette = "Set2") + theme(legend.position="none")
 dev.off()
 
 # Plot up and downregulated genes separately
